@@ -8,6 +8,7 @@ All skills were revised with [procedural-skill-creator](https://github.com/Lesze
 
 ### Added
 
+- Claude Code marketplace file (`.claude-plugin/marketplace.json`) and install instructions in the README.
 - **context-preserve:** analysis-only mode that proposes changes without editing.
 - **context-preserve:** splits large supplied material across parallel subagents.
 - **context-review-sessions:** one subagent per session writes an episode extract with copied fragments and file:line references; secrets are redacted.

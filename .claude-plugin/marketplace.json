@@ -1,0 +1,23 @@
+{
+  "name": "context-skills",
+  "description": "Agent skills to preserve, organize, and use project knowledge.",
+  "owner": {
+    "name": "Leszek Kantorek",
+    "url": "https://github.com/LeszekKantorek"
+  },
+  "plugins": [
+    {
+      "name": "context-skills",
+      "source": "./",
+      "description": "Preserve, retrieve, organize, and review project knowledge with reusable agent skills.",
+      "version": "1.2.0",
+      "author": {
+        "name": "Leszek Kantorek",
+        "url": "https://github.com/LeszekKantorek"
+      },
+      "homepage": "https://github.com/LeszekKantorek/context-skills#readme",
+      "repository": "https://github.com/LeszekKantorek/context-skills",
+      "license": "MIT"
+    }
+  ]
+}
