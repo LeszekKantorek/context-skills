@@ -1,6 +1,6 @@
 # context-skills
 
-Version: 1.1.0
+Version: 1.2.0
 
 Skills for AI agents to preserve project knowledge, organize it, and make it useful in future work. They work with your existing documents, decisions, and procedures.
 
@@ -16,7 +16,20 @@ Skills for AI agents to preserve project knowledge, organize it, and make it use
 | [context-diagnose](skills/context-diagnose/SKILL.md) | Investigate agent mistakes, apply targeted corrections, and check their effects. |
 | [context-compile](skills/context-compile/SKILL.md) | Turn established project procedures into directly selectable skills. |
 
-## Install the plugin from GitHub
+## Install in Claude Code
+
+```text
+/plugin install context-skills --marketplace LeszekKantorek/context-skills
+```
+
+On older Claude Code versions:
+
+```text
+/plugin marketplace add LeszekKantorek/context-skills
+/plugin install context-skills@context-skills
+```
+
+## Install in Codex
 
 ```sh
 codex plugin marketplace add LeszekKantorek/context-skills --ref main

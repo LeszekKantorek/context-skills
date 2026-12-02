@@ -1,109 +1,138 @@
 ---
 name: context-maintain
-description: Use to review and improve the coherence and organization of existing project knowledge.
+description: Reorganize existing project knowledge so it stays coherent. Merge duplicates, resolve or record conflicts, correct outdated content, split overgrown documents, and repair references, keeping meaning, rationale, evidence, and conditions. Use to clean up, deduplicate, or restructure documentation, AGENTS.md, or knowledge directories. Not for building routing tables (use context-map), finding sources for one question (use context-search), recording new decisions or findings (use context-preserve), reviewing sessions (use context-review-sessions), turning procedures into skills (use context-compile), or diagnosing agent mistakes (use context-diagnose).
 metadata:
-  version: "20261111.1740.0"
+  version: "1.2.0"
 ---
 
 # Maintain Project Context
 
 ## Goal
 
-Improve the coherence and organization of existing project knowledge while preserving its meaning, rationale, evidence, and conditions of use.
+The knowledge in scope is coherent and easy to use. Its meaning, rationale, evidence, and conditions of use are intact.
+
+## Inputs
+
+- Scope: the documents or directories to maintain.
+- Project guidance and existing navigation.
+
+If no scope is given, ask the user.
 
 ## Steps
 
-1. **Understand the collection and its uses.**
+### 1. Scan for suspects
 
-* Understand how the knowledge supports project work and how its sources relate.
-* Use existing navigation and project guidance to find related sources across directories within the requested scope.
-* Use the questions below to examine their contributions and dependencies.
+Collect signals without reading whole documents. Adapt these commands to the repository:
 
-| Question | Identify | Example |
+```sh
+# Last change of each document, oldest first
+for f in <documents>; do echo "$(git log -1 --format=%cs -- "$f") $f"; done | sort
+
+# Names a document mentions
+grep -noE '`[^`]+`' <document>
+
+# No output from either = missing name
+git grep -lF -- '<name>' ':!*.md'; git ls-files | grep -F -- '<name>'
+
+# Commits to files a document names, after the document's last change
+git log --format='%h %cs %s' --name-only "$(git log -1 --format=%H -- <document>)"..HEAD -- <named files>
+
+# Documents sharing a heading term
+grep -h '^#' <documents>; grep -rli -- '<term>' <documents>
+
+# Links to check
+grep -noE '\]\([^)]+' <documents>
+```
+
+Resolve link paths from the document's directory. Skip URLs. Match each `#anchor` against the target's headings.
+
+Look for:
+
+- **Broken references:** links, anchors, or paths that do not resolve.
+- **Code changed after its documentation:** commits to files a document names, after its last change.
+- **Missing names:** commands, files, or options a document names that no longer exist.
+- **Shared topics:** documents that share heading terms.
+- **Age:** documents unchanged for a long time.
+
+Rank suspects in this order. Use age only to order documents with no other signal. Documents without git history: use links and names only; rank them as unchecked, not clean.
+
+Done when each document in scope has its signals, or none.
+
+### 2. Verify suspects
+
+Read each suspect section and what it should agree with: other documents, code, or decisions. Decide with this table:
+
+| Pattern | Question | Conclusion |
 | --- | --- | --- |
-| What needs does this knowledge serve? | Questions, decisions, and work that depend on the collection | Release preparation uses both contribution guidance and a validation procedure. |
-| Where does related knowledge appear? | Documents and sections that address the same responsibility or situation | Retry rules appear in a provider guide and an architecture decision. |
-| What does each source contribute? | Requirements, explanations, procedures, evidence, and their conditions | A contract defines expected behavior; a test report records observed behavior. |
-| Which sources establish the applicable decisions? | Accepted choices, rationale, exceptions, and replacements | A later decision replaces one platform's build procedure. |
-| What depends on the current organization? | Incoming links, maps, references, and tools that read or write the content | A task map links directly to a section that may move. |
+| Repeated knowledge | Do the statements set the same rule under the same conditions? | Equivalent statements duplicate one rule. Similar wording alone is not duplication. |
+| Different scopes | Do components, environments, or situations explain the difference? | Different conditions can justify separate rules. |
+| Conflicting claims | Do the statements disagree under the same conditions? What establishes the intended result? | A conflict. Its resolution may stay uncertain. |
+| Outdated content | Has a decision, dependency, or observed behavior changed? | Evidence of change can establish obsolescence. Age alone does not. |
+| Fragmented knowledge | Must readers assemble one explanation or procedure from scattered pieces? | A problem when one use needs the assembled context. |
+| Overgrown document | Do independent subjects hide what one situation needs? | A problem when they obscure that content or complicate maintenance. |
+| Unnecessary instruction | Does a requirement still serve its stated purpose in its scope? | Repetition or a superseded purpose suggests redundancy. That alone does not justify dropping an accepted obligation. Drop it only with a superseding decision; otherwise keep it and record the doubt. |
+| Difficult access | Do links, section boundaries, or intermediate documents prevent selective reading? | Broken references or needless detours keep readers from sufficient knowledge. |
 
-* Add questions when the table does not explain a source's contribution or relationships.
-* Continue when the collection's uses and relationships are clear, with gaps explicit.
+Name other problems that affect interpretation, maintenance, or use. A git date is a signal, not proof: confirm staleness against current code or decisions. A disagreement between documentation and code does not show which side is wrong.
 
-2. **Compare related knowledge and identify problems.**
+If scope has 20 documents or fewer, read it all; the ranking sets the order. If suspects span more than 10 topics, give each topic to a parallel subagent. Ask for problems with file:lines.
 
-* Identify problems that affect interpretation, maintenance, or use of the knowledge found in Step 1.
-* Compare related statements by meaning, scope, rationale, authority, and supporting evidence.
-* Check consequential claims against their sources when currency or correctness is in doubt.
-* Use the table to distinguish problems from useful differences.
+Done when each suspect is a confirmed problem with evidence, or dismissed with a reason.
 
-| Pattern | Examine | Interpretation |
-| --- | --- | --- |
-| Repeated knowledge | Do the statements establish the same rule under the same conditions? | Equivalent statements may duplicate one rule. Similar wording alone does not establish duplication. |
-| Different scopes | Do different components, environments, or situations explain the difference? | Different conditions may justify separate rules. |
-| Conflicting claims | Do the statements disagree under the same conditions? What establishes the intended result? | Incompatible claims under the same conditions indicate a conflict; its resolution may remain uncertain. |
-| Outdated content | Has a decision, dependency, or observed behavior changed? | Evidence of change may establish obsolescence. Age alone does not. |
-| Fragmented knowledge | Must readers reconstruct one explanation or procedure from scattered fragments? | Scattered fragments are a problem when readers must reconstruct context needed for one use. |
-| Overgrown documents | Do independent subjects obscure the content needed for a particular situation? | Independent subjects are a problem when they obscure relevant knowledge or complicate maintenance. |
-| Unnecessary instructions | Does a requirement still serve its stated purpose within its scope? | Repetition or a superseded purpose may indicate redundancy; an accepted obligation requires separate consideration. |
-| Difficult access | Do links, section boundaries, or intermediate documents prevent selective reading? | Broken references or unnecessary navigation can prevent readers from reaching sufficient knowledge. |
+### 3. Choose changes
 
-* Identify other problems when the table does not explain an observed difficulty.
-* Distinguish intended behavior from implementation observations. A disagreement does not establish which side needs correction.
-* Continue when each identified problem has affected sources, an explained consequence, and supporting evidence or explicit uncertainty.
-
-3. **Determine changes that preserve useful knowledge.**
-
-* Choose changes that address the problems from Step 2 while retaining the contributions identified in Step 1.
-* Determine where affected knowledge and its necessary context will remain accessible.
-* Use the table to choose changes suited to the content and existing organization.
+Choose changes that fix the Step 2 problems:
 
 | Change | Choose when | Preserve |
 | --- | --- | --- |
-| Keep and clarify | Similar statements have meaningful differences | Scope, conditions, and the reason each variant exists. |
-| Consolidate | Several locations repeat equivalent knowledge | One maintained source, its rationale and evidence, with references from relevant locations. |
-| Connect | Complementary knowledge belongs in separate sources | Links that explain the relationship and when the other source is needed. |
-| Split | Independent subjects require different reading or maintenance | Enough context in each part, with links for shared constraints and dependencies. |
-| Correct or replace | Evidence establishes an error or a superseding decision | The applicable knowledge, support for the correction, and useful decision history. |
-| Remove | A fragment adds no unique knowledge or is demonstrably obsolete | Any still-useful rationale, evidence, exceptions, and references to its replacement. |
-| Leave unresolved | Available evidence cannot settle a conflict or justify a change | Competing claims, their sources, and the decision or evidence still needed. |
+| Keep and clarify | Similar statements differ meaningfully | Scope, conditions, and the reason each variant exists |
+| Consolidate | Several locations repeat equivalent knowledge | One maintained source with its rationale and evidence; references from the other locations |
+| Connect | Complementary knowledge belongs in separate sources | Links stating the relationship and when the other source is needed |
+| Split | Independent subjects need different reading or maintenance | Enough context in each part; links for shared constraints and dependencies |
+| Correct or replace | Evidence establishes an error or a superseding decision | The applicable knowledge, support for the correction, and useful decision history |
+| Remove | A fragment adds no unique knowledge or is demonstrably obsolete | Still-useful rationale, evidence, and exceptions; a reference to the replacement |
+| Leave unresolved | Evidence cannot settle a conflict or justify a change | Competing claims, their sources, and the decision or evidence still needed |
 
-* Adapt or combine changes when the listed options do not preserve useful knowledge.
-* Continue when changes have clear destinations, identified context to retain, and known effects on dependent references.
+Adapt or combine changes when none preserves the useful knowledge.
 
-4. **Apply the selected changes and repair affected references.**
+Find what references each affected file or anchor: `git grep -n '<file>'`.
 
-* Apply the changes selected in Step 3.
-* Use the table to update affected content and its dependencies.
+Done when each change has a destination, the context to keep, and its known effect on dependent references.
 
-| Affected content | Action |
-| --- | --- |
-| Shared knowledge | Retain the complete meaning in the selected source and replace redundant copies with useful references. |
-| Local qualifications | Keep conditions and exceptions beside the content they qualify, or link them with explicit applicability. |
-| Rationale and evidence | Keep supporting sources and limitations attached to the claims they support. |
-| Moved or replaced content | Update incoming links, section references, and existing replacement records. |
-| Navigation | Repair affected routes. Use `context-map` skill when the change requires redesigning how situations lead to sources. |
-| Dependent tools | Preserve required formats or update affected readers and writers. |
-| Unresolved matters | Preserve conflicting claims, uncertainty, and the evidence or decisions needed for resolution. |
+### 4. Apply the changes
 
-* Preserve other affected relationships when the table does not cover them.
-* Continue when selected changes and affected references are updated, with incomplete work explicit.
+Apply each Step 3 change yourself; subagents do not edit. Keep what its Preserve column names. Keep conditions and exceptions beside the content they qualify, or link them with their applicability. Keep rationale, evidence, and their limitations beside the claims they support. Then repair what depends on moved, replaced, or removed content:
 
-5. **Check meaning, coherence, and access after the changes.**
+- incoming links, section references, and replacement records;
+- navigation routes; if routing must be redesigned, use the `context-map` skill;
+- tools that read or write the content: keep required formats, or update the tools;
+- any other dependency found in Step 3.
 
-* Check that the changes resolve the identified problems while preserving useful knowledge and access.
-* Compare the revised collection with the contributions from Step 1, problems from Step 2, and changes selected in Step 3.
-* Use representative needs from Step 1 to check whether readers can reach sufficient knowledge without unnecessary reading.
-* Use the table to assess the results and identify corrections.
+Done when changes and affected references are updated, or incomplete work is recorded.
+
+### 5. Check the result
+
+Delegate the check to a subagent with fresh context. Give it the entry documents, the changed documents, and one realistic need per change. Ask for its answer and the file:lines it read. Compare its result yourself with what each need requires. Check Coverage against `git diff` yourself. Run affected tools yourself. Compare with this table:
 
 | Check | Expected result | Correction |
 | --- | --- | --- |
-| Knowledge coverage | Useful statements, rationale, evidence, and exceptions remain available | Restore missing content or references. |
-| Meaning and authority | Scope and the distinction between decisions, observations, and proposals remain intact | Correct altered obligations, unsupported certainty, or lost conditions. |
-| Coherence | Equivalent rules have a clear maintained source; meaningful variants remain distinguishable | Remove residual duplication or restore differences lost during consolidation. |
-| Problem resolution | Each identified problem is resolved or remains explicit with its reason | Address overlooked problems or explain why they remain unresolved. |
-| Access | Affected links and routes reach sufficient content for representative needs | Repair destinations, missing context, or unnecessary detours. |
-| Dependent tools | Affected readers and writers remain compatible with the revised content | Correct incompatible changes or identify the remaining migration need. |
+| Coverage | Useful statements, rationale, evidence, and exceptions remain reachable | Restore the content or its reference |
+| Meaning and authority | Scope holds; decisions, observations, and proposals stay distinct | Fix altered obligations, unsupported certainty, or lost conditions |
+| Coherence | Equivalent rules have one maintained source; meaningful variants stay distinct | Remove leftover duplicates or restore lost differences |
+| Problem resolution | Each Step 2 problem is resolved or recorded with its reason | Address it or record why it remains |
+| Access | Affected links and routes reach sufficient content without unnecessary reading | Fix destinations, missing context, or detours |
+| Dependent tools | Affected readers and writers work with the revised content | Fix the change or record the needed migration |
 
-* Add a check when another consequence could affect interpretation, maintenance, or use.
-* Correct problems and repeat affected checks, keeping unresolved gaps and review limits explicit.
+Correct problems and repeat the affected checks.
+
+Done when each check passes or its gap is recorded.
+
+## Report
+
+Return:
+
+- changes made, with paths;
+- unresolved problems, with competing claims and the decision or evidence needed;
+- incomplete work and failed checks, with the reason;
+- suspects dismissed after verification, with the reason;
+- review limits, such as sources not opened or claims not verified.

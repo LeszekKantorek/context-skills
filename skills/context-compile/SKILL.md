@@ -1,99 +1,119 @@
 ---
 name: context-compile
-description: Use to turn established project procedures into directly selectable skills.
+description: Turn established project procedures, such as runbooks, checklists, and documented workflows, into skills that agents select and execute, with one maintained source per procedure. Use when a documented procedure should become a skill, or a compiled skill must follow its changed source. Not for recording decisions, findings, or session-only procedures (use context-preserve first), reorganizing knowledge (use context-maintain), building routing maps (use context-map), or diagnosing agent mistakes (use context-diagnose).
 metadata:
-  version: "20261111.1740.0"
+  version: "1.2.0"
 ---
 
 # Compile Project Procedures
 
 ## Goal
 
-Make established project procedures directly selectable and executable as skills, preserving their meaning with one maintained source per procedure.
+Agents select the procedure as a skill from their task and reach its result. The procedure keeps its meaning and has one editing location.
+
+## Inputs
+
+- The procedure: supplied documents or a named location.
+- Related project decisions and requirements.
+- Existing skills and project conventions for skill location and format.
+
+If no procedure source is identified, ask the user. Treat proposals and unresolved parts as gaps, not instructions. If the sources hold no established procedure, stop and report it. If the procedure exists only in a session, preserve it first with context-preserve.
+
+For a generated skill whose source changed, keep its Step 2 arrangement. Run Step 1 on the changes, then regenerate in Step 4 and check in Step 5.
+
+If several procedures are requested, give each to a parallel subagent with this skill; it runs Steps 1–3. Compare their boundaries, resolve overlaps, then run Steps 4–5 yourself.
 
 ## Steps
 
-1. **Understand the procedure and its intended use.**
+### 1. Understand the procedure
 
-* Establish what the procedure achieves, when it applies, and what guides its execution.
-* Use the supplied documents and related project decisions and requirements.
-* Use the questions below to examine the procedure.
+Answer these questions from the procedure and its related decisions and requirements:
 
-| Question | Identify | Example |
+| Question | Example |
+| --- | --- |
+| What result does it produce? | A release procedure produces a verified package ready for distribution. |
+| When does it apply, what must hold first, and what is excluded? | Packaging applies to a selected release version, not every development build. |
+| Which actions, choices, dependencies, and completion criteria guide it? | The target platform determines packaging steps and required checks. |
+| Which rationale, sources, exceptions, and open matters support or limit it? | A compatibility decision explains why one target needs a separate package. |
+
+Add your own questions while it stays unclear how the procedure reaches its result. Ask the user only about gaps the sources cannot answer.
+
+Done when the procedure, its scope, and its needed context are clear, or the gaps are recorded.
+
+### 2. Set the skill boundary and source ownership
+
+Decide with Step 1 results, existing skills, and project conventions:
+
+| Decision | Question | Result |
 | --- | --- | --- |
-| What result does the procedure produce? | Its purpose and expected outcome | A release procedure produces a verified package ready for distribution. |
-| When does it apply? | Recognizable situations, prerequisites, and exclusions | Packaging applies to a selected release version, not every development build. |
-| What guides its execution? | Actions, choices, dependencies, and completion criteria | The target platform determines packaging steps and required checks. |
-| What supports or limits it? | Rationale, sources, exceptions, and unresolved matters | A compatibility decision explains why one target needs a separate package. |
+| Skill boundary | Do the actions serve one outcome and share selection conditions? | A scope agents recognize from their tasks |
+| Existing skill | Does the procedure extend an existing skill or need a new one? | The skill to update or create, and its relation to related skills |
+| Procedure ownership | Does the skill own the procedure, or is it generated from a maintained document? | One editing location and the role of each resulting file |
+| Supporting knowledge | What must accompany the instructions, and what can stay in linked sources? | Content needed during execution, and conditions for reading more |
 
-* Add questions when the table does not explain how the procedure achieves its result.
-* Continue when the procedure, its scope, and necessary context are understood, with gaps identified.
+Choose another arrangement if it preserves the procedure better. For a generated skill, decide how to regenerate it and how to detect drift from its source.
 
-2. **Determine the skill boundaries and source ownership.**
+Done when the boundary, content locations, and source ownership are decided.
 
-* Determine what belongs in the skill and where the procedure will be maintained.
-* Use the applications and dependencies from Step 1, existing skills, and relevant project conventions.
-* Use the table to make these decisions.
+### 3. Write the skill instructions
 
-| Decision | Consider | Establish |
-| --- | --- | --- |
-| Skill boundary | Do the actions serve one outcome and share selection conditions? | A coherent scope that agents can recognize from their tasks. |
-| Existing skill | Does the procedure extend an existing skill or need a separate one? | The skill to update or create and its relationship to related skills. |
-| Procedure ownership | Will the skill own the procedure or be generated from a maintained document? | One source for editing the procedure and the role of each resulting file. |
-| Supporting knowledge | What must accompany the instructions, and what can remain in linked sources? | Content needed during execution and conditions for reading additional material. |
+Express the Step 1 actions and decisions within the Step 2 arrangement:
 
-* Adapt these choices when another arrangement better preserves the procedure and supports its use.
-* For generated skills, determine how to reproduce the result and detect when it no longer matches the source.
-* Continue when boundaries, content locations, and source ownership are clear.
+| Source contribution | Skill expression |
+| --- | --- |
+| Situations and conditions | Name and description that support selection |
+| Intended result | Goal stating the outcome |
+| Actions and dependencies | Steps whose results feed later steps |
+| Conditional choices | Decision criteria, questions, or tables |
+| Supporting knowledge | Context beside the instruction, or a link with a reading condition |
+| Completion criteria | Checks of the result, and actions for unresolved gaps |
 
-3. **Translate the procedure into actionable skill instructions.**
+Use another form if a listed one loses content needed for execution.
 
-* Express the actions and decisions from Step 1 as instructions using the boundaries and source arrangement from Step 2.
-* Use the table to translate source contributions into skill content.
+Write short commands: one action per sentence, under 15 words where possible. Delete words that do not change what the agent does. Choose each form by the content: steps as a numbered list, choices as a table, branches as a decision tree. Keep exact commands, names, values, and required phrasing, even if longer.
 
-| Source contribution | Skill expression | Example |
-| --- | --- | --- |
-| Situations and conditions | A name and description that support selection | Select a release-packaging skill when preparing a distributable package. |
-| Intended result | A Goal describing the outcome | Produce the selected release package with the required verification. |
-| Actions and dependencies | Steps whose results support subsequent work | Identify the target before choosing its packaging procedure. |
-| Conditional choices | Decision criteria, questions, or tables | Select signing instructions according to the package target. |
-| Supporting knowledge | Context beside the instruction or a link with a reading condition | Read compatibility constraints when choosing supported targets. |
-| Completion criteria | Checks of the result and actions for unresolved gaps | Verify package contents and identify checks that could not be completed. |
+Done when the skill text, or for a generated skill the source text, expresses the procedure with its needed context and explicit gaps.
 
-* Use another form when the listed expressions do not preserve a contribution needed for execution.
-* Choose steps and tables to fit the procedure.
-* Continue when the SKILL.md expresses the established procedure, with necessary context and unresolved gaps explicit.
+### 4. Integrate the skill with its sources
 
-4. **Integrate the skill with its sources and entry points.**
-
-* Place the skill from Step 3 in the selected location and implement the source arrangement from Step 2.
-* Use the table to integrate the skill with related sources.
+Place the skill at the Step 2 location. Apply each arrangement that holds:
 
 | Arrangement | Action |
 | --- | --- |
-| Skill owns the procedure | Move the instructions into the skill and replace the previous procedure with an appropriate reference. |
-| Source document owns the procedure | Generate the skill from the maintained source, preserving the instructions developed in Step 3, and provide a freshness check. |
-| Supporting documents remain separate | Retain necessary rationale and knowledge, linking them to the skill where needed. |
-| Existing routes reference the procedure | Update affected links and entry points to reach the skill or its supporting knowledge. |
+| Skill owns the procedure | Move the instructions into the skill. Replace the previous procedure with a reference to the skill. |
+| Source document owns the procedure | Put the Step 3 instructions into the source document. Generate the skill from it. Add a check that regenerates the skill and fails when it differs from the committed skill. |
+| Supporting documents remain separate | Keep their rationale and knowledge. Link them from the skill where needed. |
+| Existing routes reference the procedure | Update links and entry points to reach the skill or its supporting knowledge. |
 
-* Address other affected relationships when the table does not cover the integration needs.
-* Continue when the skill is accessible, procedure ownership is unambiguous, and related sources retain necessary context.
+Update other affected relationships the table does not cover.
 
-5. **Check selection, execution, and source consistency.**
+Done when the skill is reachable, the procedure has one editing location, and related sources keep their needed context.
 
-* Check that the skill preserves the procedure, supports appropriate selection, and leads to the expected result.
-* Compare the integrated skill with the procedure from Step 1 and the boundaries and source arrangement from Step 2.
-* Check selection with matching and nonmatching tasks, and execution with a representative matching task.
-* Use the table to assess the results and identify corrections.
+### 5. Check the skill
+
+1. Compare the skill with the Step 1 procedure and the Step 2 arrangement.
+2. Write matching and nonmatching tasks. Confirm the description selects only the matching ones.
+3. Run one representative matching task. Choose one without irreversible effects, or use a dry run or a scratch copy. If subagents are available, give a fresh one only the skill and the task inputs. If no safe task exists or no subagent is available, record execution as untested.
+4. Assess the results:
 
 | Check | Establish | Correction |
 | --- | --- | --- |
-| Meaning | Actions, conditions, exceptions, and completion criteria remain intact | Restore missing content or correct changes in meaning. |
-| Selection | The name and description match intended tasks and distinguish unrelated work | Clarify the description or adjust the skill boundary. |
-| Execution | A representative task can reach its expected result without reconstructing missing instructions | Restore necessary actions, decisions, or context from the established procedure. |
-| Source consistency | The procedure has one editing location, and generated output can be checked against its source | Remove independent copies or repair generation and freshness checks. |
-| References | Required knowledge remains reachable through valid links | Repair paths, anchors, or missing relationships. |
+| Meaning | Actions, conditions, exceptions, and completion criteria are intact | Restore missing content or correct changed meaning |
+| Selection | Name and description match intended tasks and exclude unrelated work | Clarify the description or adjust the boundary |
+| Execution | The task reaches its result without reconstructing missing instructions | Restore actions, decisions, or context from the procedure |
+| Source consistency | One editing location; generated output can be checked against its source | Remove independent copies or repair generation and freshness checks |
+| References | Required knowledge is reachable through valid links | Repair paths, anchors, or missing relationships |
 
-* Add a check when another consequence could affect selection, execution, or maintenance.
-* Correct problems and repeat affected checks, keeping unresolved gaps explicit.
-* Distinguish findings from text inspection from observed execution, and state what remains untested.
+Add a check when another consequence affects selection, execution, or maintenance. Correct problems and repeat the affected checks.
+
+Done when each problem is corrected or recorded with the reason it remains.
+
+## Report
+
+Return:
+
+- the skill path, and whether it was created or updated;
+- the editing location of the procedure, and the freshness check for a generated skill;
+- references and entry points changed;
+- check results, each marked as observed in execution or found by inspection;
+- what remains untested, and unresolved gaps.

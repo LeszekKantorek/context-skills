@@ -1,105 +1,107 @@
 ---
 name: context-map
-description: Use to create or improve project knowledge maps. Connect situations to relevant documents or sections through tables that support selective reading.
+description: Create or improve project knowledge maps, tables that route agents from recognizable situations to the documents or sections they need. Use for routing tables in AGENTS.md, index pages, and task-to-source maps. Not for reorganizing or deduplicating the knowledge itself (use context-maintain), for finding sources for one question (use context-search), or for recording new decisions and findings (use context-preserve).
 metadata:
-  version: "20261111.1740.0"
+  version: "1.2.0"
 ---
 
 # Map Project Context
 
 ## Goal
 
-Build or improve tables that guide agents from recognizable situations to the documents or sections they need, without unnecessary reading.
+Agents pick the documents or sections their situation needs from map tables, without reading unrelated content.
+
+## Inputs
+
+- Sources to map: supplied documents, or a collection within the requested scope.
+- Existing maps and project guidance.
+- Map locations, if the user names them.
+
+If neither sources nor scope are given, ask the user.
 
 ## Steps
 
-1. Understand what the sources contribute.
+### 1. Establish what each source contributes
 
-* Establish what the sources contribute and when they can help project work.
-* Use supplied sources and relevant project guidance within the requested scope.
-* For collections, select relevant content through headings and existing navigation.
-* Use the questions below to examine meaning, authority, conditions, and relationships.
+In a collection, select content through headings and existing navigation. Answer these questions per source or section:
 
-| Question | Identify | Example |
+| Question | Example |
+| --- | --- |
+| What does it help an agent understand or do? | A build guide explains how to compile a target. |
+| What does it establish: explanation, requirement, decision, recommendation, or procedure? | An architecture decision assigns component responsibilities. An article only recommends an approach. |
+| What request or uncertainty would send an agent to it? | Deciding whether reported behavior is a defect. |
+| What must the agent know before using it? | The target platform selects the build instructions. |
+| What authority, evidence, assumptions, scope, and exceptions limit it? | A decision governs one subsystem. A study measures one workload. |
+| How does it relate to other sources: complement, dependency, overlap, or conflict? | A use case defines behavior. A component contract constrains its implementation. |
+| What can the agent decide or do after reading it? | Select the applicable checks. Explain expected behavior in an issue response. |
+
+Ask further questions while a contribution stays unclear. Keep source claims, your interpretation, and accepted project decisions apart.
+
+Delegate when the collection is too large for one context and splits into independent areas. Give each area to a parallel subagent. Give each one its sources, the questions, and the paragraph above. Ask it to record gaps. Combine their answers. Establish the relationships between areas yourself.
+
+Done when contributions, limits, and relationships are clear, or the gaps are recorded.
+
+### 2. Connect contributions to situations
+
+Derive situations from actual requests, recurring work, and supported uses of the sources. Map useful applications; do not catalog every source.
+
+Group related situations into knowledge areas. Give each area an entry condition.
+
+Classify each fragment that serves a situation by role. One fragment can play several roles.
+
+| Role | The content | Route to it when |
 | --- | --- | --- |
-| What does this source help an agent understand or do? | Its subject, purpose, and contribution | A use case explains expected behavior. A build guide explains how to compile a target. |
-| What does it actually establish? | An explanation, requirement, decision, recommendation, or procedure | An architecture decision assigns component responsibilities. An article recommends an approach. |
-| What request or uncertainty would make an agent need it? | A recognizable reason to seek this knowledge | Determine whether reported behavior is a defect. Find the build instructions for a target. |
-| What does an agent need to know before using it? | Prerequisites and relevant project context | The target platform selects the build instructions. Product requirements constrain a design choice. |
-| What supports it, and what limits its use? | Authority, evidence, assumptions, scope, and exceptions | A project decision governs one subsystem. A study measures only one workload. |
-| How does it relate to other project knowledge? | Complementary sources, dependencies, overlaps, or conflicts | A use case defines behavior. A component contract constrains its implementation. |
-| What can the agent decide or do after reading it? | The useful result of consulting the source | Select the applicable checks. Explain expected behavior in an issue response. |
+| Task | Supports a concrete request or recurring work | The request seeks that outcome |
+| Explanation | Explains concepts, mechanisms, or relationships | The agent lacks that understanding |
+| Requirement or constraint | Defines required behavior, boundaries, or obligations | The work is affected by that condition |
+| Decision | Records a choice with its scope and rationale | A choice is affected by it; link the rationale and limits |
+| Procedure | Gives actions, prerequisites, and an expected result | The requested work matches the procedure |
+| Evidence | Supplies observations, measurements, or test results | The agent must assess a claim or compare options |
+| Open question | Records missing knowledge or conflicting positions | A route is affected by it; show it on that route |
 
-* Understanding the source matters more than completing the table. Ask another question when its contribution remains unclear.
-* Distinguish source claims, your interpretation, and accepted project decisions.
-* Continue when contributions, limits, and relationships are clear, with unresolved gaps explicit.
+Name another role if none preserves the meaning. When several sources serve one situation, keep their scope differences and unresolved disagreements.
 
-2. Connect source contributions to situations and useful knowledge roles.
+Done when each situation has sources with use conditions, or a recorded source gap.
 
-* Connect the source contributions identified in Step 1 to recognizable situations so that navigation reflects actual project needs.
-* Ground situations in actual requests, recurring work, and supported source applications.
-* Map useful applications rather than cataloging every source.
-* Use the table to identify knowledge areas, situations, and the roles sources serve within them.
+### 3. Choose navigation
 
-| Term | Meaning | Recognize when | Routing use |
-| --- | --- | --- | --- |
-| Knowledge area | A group of related knowledge serving recognizable needs | Sources concern related questions, responsibilities, or work | Provide an entry point with conditions for choosing that area. |
-| Task | An outcome an agent needs to achieve | The content supports a concrete request or recurring kind of work | Connect the requested outcome to relevant guidance. |
-| Explanation | Knowledge that helps an agent understand a subject | The content explains concepts, mechanisms, or relationships | Route questions or missing understanding to this source. |
-| Requirement or constraint | A condition that valid work must satisfy | The content defines required behavior, boundaries, or obligations | Route work affected by that condition to this source. |
-| Decision | An accepted choice with its scope and rationale | The content records what the project chose and why | Route choices affected by that decision to its rationale and limits. |
-| Procedure | An established sequence for achieving a result | The content gives actions, prerequisites, and an expected result | Provide a direct route when the requested work matches the procedure. |
-| Evidence | Support for a claim or conclusion | The content supplies observations, measurements, or test results | Link it where an agent needs to assess a claim or compare options. |
-| Open question | An unresolved matter relevant to the work | The content records missing knowledge, uncertainty, or conflicting positions | Make the uncertainty visible on affected routes. |
+Compare existing navigation with what agents know at the start and what they must find. Choose a method per situation. Combine or adapt methods if none serves the need.
 
-* Preserving useful applications matters more than fitting the listed roles. Describe another role when none preserves the meaning.
-* Assign roles to relevant fragments; one fragment can serve several roles.
-* Compare sources for the same situation, preserving differences in scope and unresolved disagreements.
-* Continue when each identified situation has relevant sources and use conditions, or an explicit source gap.
+| Method | Choose when | Structure |
+| --- | --- | --- |
+| Orientation | The agent can describe its need but not where the knowledge lives | Areas described by the needs they serve, leading to sources or local maps |
+| Narrowing | An area holds more than the request needs | Choices by user outcome, component, target, or environment |
+| Direct route | A recurring need has an established source | A link to the section, procedure, or skill |
+| Conditional route | Different circumstances need different sources | Alternative destinations with explicit conditions |
+| Cross-area connection | A request needs knowledge from several areas | A link to the other area with the condition that makes it relevant |
 
-3. Determine how agents will reach relevant knowledge.
+Reuse existing maps. Create a separate map only when selection criteria or detail level differ. Update maps inside the requested scope. Propose changes for maps outside it.
 
-* Determine navigation methods for the situations identified in Step 2.
-* Compare existing navigation with what agents know initially and what they need to find.
-* Use the table to select navigation methods.
+Done when methods, map boundaries, and map locations are decided.
 
-| Navigation method | Meaning | Choose when | Selected structure |
-| --- | --- | --- | --- |
-| Orientation | Show available knowledge areas and when they matter | The agent can describe its need but does not know where relevant knowledge lives | Areas described through the needs they serve, leading to sources or local maps. |
-| Narrowing | Reduce a broad selection to relevant knowledge | An area contains more information than the request needs | Choices organized by user outcome, component, target, or environment. |
-| Direct route | Connect a recognizable need to a known destination | A recurring question or task has an established source | A direct connection to the relevant section, procedure, or skill. |
-| Conditional route | Select a destination according to a relevant condition | Different circumstances require different sources | Alternative destinations distinguished by explicit conditions. |
-| Connection between areas | Make related knowledge accessible across area boundaries | A request can require knowledge from several areas | A connection to another area with the condition that makes it relevant. |
+### 4. Write the tables
 
-* Reaching relevant knowledge matters more than using a listed method. Adapt or combine methods when none serves the need.
-* Reuse existing maps, separating them only when selection criteria or levels of detail differ.
-* Review existing maps. Update them within the requested scope or propose changes where needed.
-* Continue when navigation methods, map boundaries, and locations are clear.
+Write tables of two or more columns at the chosen locations. Build each table with the structure of its Step 3 method. Pick the columns:
 
-4. Write tables that map situations to documents or sections.
+| Column | Include when | Content |
+| --- | --- | --- |
+| Situation / Task | Rows start from what the agent needs | A recognizable request, outcome, or situation |
+| Use when | Rows start from documents, or a situation needs a precise condition | A concrete need, scope, or circumstance |
+| Document / Section | One destination suffices | A link, with a section anchor when useful |
+| Read first | The situation has a knowledge prerequisite | Links that establish required context or constraints |
+| Additional reading | Only some cases need more | A condition paired with a link |
+| Narrow by | The destination covers several possibilities | The criterion, such as component, user outcome, target, or environment |
 
-* Map situations from Step 2 to document or section links using the navigation determined in Step 3.
-* Create or update tables with two or more columns in the selected locations.
-* Use the table below to select columns.
+Add or adapt columns when selection information does not fit. Keep useful existing column names.
 
-| Column | Meaning | Include when | Write as | Useful for |
-| --- | --- | --- | --- | --- |
-| Situation / Task | The need or work that makes the linked documents relevant | The table starts from what the agent needs to do or understand | A recognizable request, outcome, or situation | Direct routes, conditional routes, orientation |
-| Use when | The condition under which the linked document applies | The table starts from documents, or situations need a more precise condition | A concrete need, scope, or circumstance | Source indexes, conditional routes |
-| Document / Section | The destination that supplies relevant knowledge | The mapping does not need separate prerequisite and additional sources | A document link, with a section anchor when appropriate | Direct routes, orientation, narrowing |
-| Read first | The source required before the agent can proceed | The situation has a knowledge prerequisite | Links to documents or sections that establish necessary context or constraints | Task routes, conditional routes |
-| Additional reading | Further sources needed under specific conditions | Only some instances of the situation need more knowledge | A condition paired with a document or section link | Conditional routes, connections between areas |
-| Narrow by | The criterion for selecting within the linked collection | The destination is an index or document covering several possibilities | A relevant distinction, such as component, user outcome, target, or environment | Orientation, narrowing |
+- Put each selection condition beside its link. Put general reading guidance beside the table.
+- Write link paths relative to the map file.
+- Keep knowledge and procedure steps in the linked documents.
+- Keep the source's authority: advice stays advice, uncertainty stays uncertain.
 
-* Clear situation-to-document mappings matter more than matching the listed columns. Adapt or add columns when necessary selection information does not fit.
-* Keep selection conditions beside their links and general reading guidance beside the table.
-* Link relevant sections using paths relative to the map, preserving useful existing column names.
-* Preserve source authority and uncertainty, keeping knowledge and procedure steps in the linked documents.
+Example tables, with paths relative to a root `AGENTS.md`. They illustrate column combinations; other structures are fine.
 
-* Example column combinations:
-* Paths in these examples are relative to a root `AGENTS.md`.
-
-``` Use when | Document / Section
+```markdown
 | Use when | Document / Section |
 | --- | --- |
 | Change or diagnose the age of displayed data. | [Freshness limits](.context/cache-freshness.md) |
@@ -107,44 +109,50 @@ Build or improve tables that guide agents from recognizable situations to the do
 | Investigate delayed responses. | [Response diagnosis](docs/diagnosis.md#response-delays) |
 ```
 
-``` Task | Read first | Additional reading
+```markdown
 | Task | Read first | Additional reading |
 | --- | --- | --- |
 | Choose a cache lifetime | [Freshness limits](.context/cache-freshness.md) | Read the [cache study](docs/cache-study.md) when comparing lifetimes within those limits. |
 | Select checks for a change | [Validation scope](docs/testing.md#validation-by-change-scope) | Read [evidence reuse](docs/testing.md#evidence-reuse) when considering previous results. |
 ```
 
-``` Situation | Document / Section | Narrow by
+```markdown
 | Situation | Document / Section | Narrow by |
 | --- | --- | --- |
 | Determine expected product behavior | [Use cases](.context/product/index.md) | User outcome and affected scenario |
 | Assess component responsibilities or dependencies | [Architecture](.context/architecture/index.md) | Affected boundary or design decision |
-| Choose implementation conventions | [Programming guide](docs/programming.md) | Language and kind of change |
 | Compile or run the project locally | [Build guide](docs/build.md) | Target and environment |
-| Determine evidence needed for a change | [Validation guide](docs/testing.md#validation-by-change-scope) | Changed behavior and affected boundaries |
 | Prepare an issue response | [Response guidance](.context/collaboration/issue-responses.md) | Response purpose and available evidence |
 ```
 
-* Use the examples as illustrations. Build other table structures when they better serve the identified needs.
-* Continue when the tables contain relevant destinations and selection conditions, with missing sources explicit for validation.
+Done when each mapped situation has a destination with its selection condition, or a recorded source gap.
 
-5. Check that the tables lead from situations to the right documents.
+### 5. Check the tables
 
-* Check whether the tables cover the needs identified in Step 2 and lead to sufficient knowledge without unnecessary reading.
-* Compare the tables with realistic requests, linked sources, and navigation determined in Step 3.
-* Use the table to identify and correct navigation problems.
+Delegate the check to a subagent with fresh context. Give it the tables, the check table below, and one realistic request per situation from Step 2. Ask it to pick rows for each request, open the linked sources, and report problems. Correct the problems it reports. Send the changed rows back to it.
 
-| Check | Expected result | Problem signal | Correction |
-| --- | --- | --- | --- |
-| Coverage of needs | Each identified need has a mapping, a justified omission, or an explicit gap | A need from Step 2 disappears without explanation | Add a supported mapping or preserve the reason for omission or the unresolved gap. |
-| Recognizable situation | The agent can select a row from its request | Selection requires knowing the destination document first | Describe the situation through the need or work it serves. |
-| Relevant destination | The linked content addresses the situation | The document shares a topic but does not supply the needed knowledge | Select a more relevant document or section. |
-| Sufficient knowledge | The mapping supplies the information needed to proceed | A required constraint, explanation, or procedure is missing | Add the missing source with its use condition. |
-| Selective reading | The mapping avoids unrelated content | Every request selects broad documents or unconditional additional reading | Narrow the link or state when additional reading matters. |
-| Clear conditions | Similar situations select different sources when necessary | A row also matches situations where its guidance does not apply | Clarify its scope, conditions, or exceptions. |
-| Useful navigation | Each intermediate map helps select the next destination | Navigation repeats, loops, or adds no useful choice | Remove the detour or link directly to the source. |
-| Preserved meaning | The mapping respects the source's authority and limits | Advice appears mandatory or uncertain knowledge appears settled | Correct the wording and preserve the source's qualifications. |
-| Valid destination | The link reaches the intended document or section | The path, anchor, or replacement is missing or incorrect | Correct the link or mark the unresolved gap. |
+| Check | Problem signal | Correction |
+| --- | --- | --- |
+| Coverage | A need from Step 2 has no row, omission reason, or recorded gap | Add a supported row, or record the reason or gap |
+| Recognizable situation | Choosing a row requires knowing the destination first | Describe the row by the need it serves |
+| Relevant destination | The link shares a topic but lacks the needed knowledge | Link a more relevant document or section |
+| Sufficient knowledge | A required constraint, explanation, or procedure is missing | Add the source with its use condition |
+| Selective reading | Rows send every request to broad documents or unconditional extra reading | Narrow the link or state when extra reading matters |
+| Clear conditions | A row also matches situations where its guidance does not apply | State its scope, conditions, or exceptions |
+| Useful navigation | An intermediate map repeats, loops, or offers no choice | Remove the detour; link the source directly |
+| Preserved meaning | Advice reads as mandatory, or uncertain knowledge reads as settled | Restore the source's qualifications |
+| Valid link | The path or anchor is missing or wrong | Fix the link or record the gap |
 
-* Reliable source selection matters more than completing the listed checks. Add a relevant check when a problem falls outside them.
-* Correct problems and repeat affected checks, keeping justified omissions and unresolved gaps explicit.
+Add a check when a problem falls outside these.
+
+Done when each problem is corrected or recorded with the reason it remains.
+
+## Report
+
+Return:
+
+- maps created or changed, with paths;
+- proposed changes to maps outside the scope;
+- needs left unmapped, with the omission reason or source gap;
+- unresolved conflicts and uncertainties shown on routes;
+- problems from Step 5 left uncorrected, with the reason.

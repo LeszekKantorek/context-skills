@@ -1,11 +1,16 @@
 {
   "name": "context-skills",
+  "version": "1.2.0",
+  "lastUpdated": "2026-12-02",
   "interface": {
     "displayName": "Context Skills"
   },
   "plugins": [
     {
       "name": "context-skills",
+      "version": "1.2.0",
+      "lastUpdated": "2026-12-02",
+      "description": "Preserve, retrieve, organize, and review project knowledge with reusable agent skills.",
       "source": {
         "source": "local",
         "path": "./"
