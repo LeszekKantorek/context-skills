@@ -2,7 +2,7 @@
 name: context-diagnose
 description: Diagnose why an agent's behavior fell short, apply a targeted correction to the project context, and check its effect on a task. Use when an agent erred, a user had to correct it, or a result was flagged wrong, and the cause must be found and fixed. Not for recording a correction as knowledge (use context-preserve), reviewing sessions for findings (use context-review-sessions), reorganizing knowledge without a behavior failure (use context-maintain), rewriting a skill without a behavior failure (use a skill-authoring skill), or debugging product code.
 metadata:
-  version: "20261202.2240.0"
+  version: "1.2.0"
 ---
 
 # Diagnose Agent Behavior

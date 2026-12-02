@@ -2,7 +2,7 @@
 name: context-map
 description: Create or improve project knowledge maps, tables that route agents from recognizable situations to the documents or sections they need. Use for routing tables in AGENTS.md, index pages, and task-to-source maps. Not for reorganizing or deduplicating the knowledge itself (use context-maintain), for finding sources for one question (use context-search), or for recording new decisions and findings (use context-preserve).
 metadata:
-  version: "20261202.2240.0"
+  version: "1.2.0"
 ---
 
 # Map Project Context

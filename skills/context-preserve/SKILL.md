@@ -2,7 +2,7 @@
 name: context-preserve
 description: Record project decisions and findings from a session or supplied sources in project documents, with scope, rationale, evidence, and status. Use when asked to preserve, record, or document what work established, or when context-review-sessions passes grouped episodes. Not for finding or reconstructing sessions (context-review-sessions), reorganizing existing knowledge (context-maintain), building routing tables (context-map), locating sources (context-search), turning procedures into skills (context-compile), or diagnosing agent mistakes (context-diagnose).
 metadata:
-  version: "20261202.2240.0"
+  version: "1.2.0"
 ---
 
 # Preserve Project Context
