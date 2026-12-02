@@ -2,7 +2,7 @@
 name: context-compile
 description: Turn established project procedures, such as runbooks, checklists, and documented workflows, into skills that agents select and execute, with one maintained source per procedure. Use when a documented procedure should become a skill, or a compiled skill must follow its changed source. Not for recording decisions, findings, or session-only procedures (use context-preserve first), reorganizing knowledge (use context-maintain), building routing maps (use context-map), or diagnosing agent mistakes (use context-diagnose).
 metadata:
-  version: "20261111.1740.0"
+  version: "20261202.2240.0"
 ---
 
 # Compile Project Procedures

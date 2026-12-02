@@ -2,7 +2,7 @@
 name: context-search
 description: Locate project sources for a question and return verified path and line references with the gaps. Use before reasoning or planning when you need to know where information is recorded. Not for answering the question itself, building knowledge maps (context-map), recording new knowledge (context-preserve), or reviewing sessions (context-review-sessions).
 metadata:
-  version: "20261111.1740.0"
+  version: "20261202.2240.0"
 ---
 
 # Retrieve Project Sources

@@ -2,7 +2,7 @@
 name: context-maintain
 description: Reorganize existing project knowledge so it stays coherent. Merge duplicates, resolve or record conflicts, correct outdated content, split overgrown documents, and repair references, keeping meaning, rationale, evidence, and conditions. Use to clean up, deduplicate, or restructure documentation, AGENTS.md, or knowledge directories. Not for building routing tables (use context-map), finding sources for one question (use context-search), recording new decisions or findings (use context-preserve), reviewing sessions (use context-review-sessions), turning procedures into skills (use context-compile), or diagnosing agent mistakes (use context-diagnose).
 metadata:
-  version: "20261111.1740.0"
+  version: "20261202.2240.0"
 ---
 
 # Maintain Project Context

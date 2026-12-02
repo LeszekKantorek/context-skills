@@ -2,7 +2,7 @@
 name: context-review-sessions
 description: Review recorded sessions of a project and preserve their findings through context-preserve, or propose what to preserve. Use when the user points to past sessions, transcripts, or session history to mine for decisions, corrections, and lessons. Not for the current session or supplied documents alone (use context-preserve), for diagnosing a specific agent mistake (use context-diagnose), for locating documented knowledge (use context-search), or for reorganizing existing knowledge (use context-maintain).
 metadata:
-  version: "20261111.1740.0"
+  version: "20261202.2240.0"
 ---
 
 # Review Project Sessions
