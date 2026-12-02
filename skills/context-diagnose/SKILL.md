@@ -1,6 +1,6 @@
 ---
 name: context-diagnose
-description: Use to diagnose agent mistakes or behavior flagged by user corrections and check targeted improvements.
+description: Diagnose why an agent's behavior fell short, apply a targeted correction to the project context, and check its effect on a task. Use when an agent erred, a user had to correct it, or a result was flagged wrong, and the cause must be found and fixed. Not for recording a correction as knowledge (use context-preserve), reviewing sessions for findings (use context-review-sessions), reorganizing knowledge without a behavior failure (use context-maintain), rewriting a skill without a behavior failure (use a skill-authoring skill), or debugging product code.
 metadata:
   version: "20261111.1740.0"
 ---
@@ -9,95 +9,101 @@ metadata:
 
 ## Goal
 
-Identify why agent behavior fell short, apply a targeted correction, and check its effect using task evidence.
+The cause of an agent's shortfall is identified with evidence, a targeted correction is applied, and its effect is checked on a task, with limits stated.
+
+## Inputs
+
+- The behavior in question: a mistake, a user correction, or a flagged result.
+- The user's request and corrections, applicable project decisions, and work results.
+- Project documents, routes, skills, and records of their use.
+
+If the expected behavior cannot be determined from these, ask the user. Missing execution records do not block the diagnosis; record them as evidence limits.
 
 ## Steps
 
-1. **Establish the gap between expected and observed behavior.**
+### 1. Establish the gap
 
-* Establish how observed behavior differs from expectations and how that affects the task.
-* Use the user's request and corrections, applicable project decisions, and available work results.
-* Use the questions below to establish the expected behavior, observations, and evidence limits.
+Answer these questions:
 
-| Question | Identify | Example |
-| --- | --- | --- |
-| What outcome or behavior was expected? | The expectation and the source that establishes it | Project guidance requires checking visual overlap after layout changes. |
-| What did the agent actually do? | Observable actions, omissions, and results | The agent changed the layout and reported only unit test results. |
-| Where did the behavior diverge? | The specific difference and its consequence | The result lacks evidence about visual overlap. |
-| What does the available evidence establish? | Supported observations and missing material | The report omits a visual check; execution records are unavailable. |
-
-* Add questions when the table does not establish the relevant difference.
-* Continue when the expected behavior, specific gap, and supporting evidence or uncertainty are clear.
-
-2. **Trace the context available at the point of failure.**
-
-* Establish which knowledge and instructions could have influenced the behavior identified in Step 1.
-* Examine relevant project documents, routes, skills, and available records of their use.
-* Use the table to reconstruct the context available at the time.
-
-| Question | Identify | Example |
-| --- | --- | --- |
-| Did the needed knowledge exist at the time? | Available guidance or a missing source | The visual validation procedure existed before the task began. |
-| How could the agent reach it? | Selection conditions, links, and entry points | A layout route linked to the procedure only for changes described as resizing. |
-| What evidence shows that it was read or used? | Records of retrieval and application, with their limits | A tool result contains the procedure, but the plan does not include its check. |
-| What other instructions affected the decision? | Related, competing, or conflicting guidance | Another document describes unit tests as sufficient for all interface changes. |
-
-* Examine other relationships when the table does not explain the relevant context.
-* Continue when relevant context, access paths, and evidence of use are identified, with unavailable history explicit.
-
-3. **Evaluate possible causes against the evidence.**
-
-* Explain the gap from Step 1 using the context and evidence from Step 2.
-* Compare plausible causes by what supports them, what contradicts them, and what would distinguish them.
-* Use the table to investigate possible causes.
-
-| Possible cause | Examine |
+| Question | Example |
 | --- | --- |
-| Missing or incorrect knowledge | Did the agent have the information needed for a correct decision? |
-| Ineffective routing | Did the situation lead to the relevant source? |
-| Unclear instructions | Could the agent identify the applicable condition and required action? |
-| Excessive or conflicting instructions | Did unnecessary requirements or contradictions interfere with the decision? |
-| Failure to apply available guidance | Do available records show omission or incorrect application of guidance the agent read? |
-| Execution or tool limitations | Did the problem occur despite a correct decision and sufficient context? |
+| What was expected, and which source establishes it? | Project guidance requires a visual overlap check after layout changes. |
+| What did the agent do or omit, with what result? | The agent changed the layout and reported only unit test results. |
+| Where did the behavior diverge, and with what consequence? | The result lacks evidence about visual overlap. |
+| What does the evidence support, and what is missing? | The report omits a visual check; execution records are unavailable. |
 
-* Investigate another cause when the listed explanations do not account for the observed gap.
-* Retain competing explanations when the evidence cannot distinguish them.
-* Continue when the cause is supported or the remaining hypotheses have checks that could distinguish them.
+Add questions while the difference stays unclear.
 
-4. **Select and apply a targeted correction.**
+Done when the expected behavior, the gap, and its evidence or uncertainty are clear.
 
-* Select a response to the findings from Step 3 that supports the expected behavior from Step 1.
-* Use the table to select a response suited to the diagnosis.
+### 2. Trace the context at the point of failure
 
-| Finding | Possible response |
+Reconstruct what could have influenced the behavior. Answer these questions:
+
+| Question | Example |
 | --- | --- |
-| Missing or incorrect knowledge | Add or correct the needed information in the relevant source. |
-| Ineffective routing | Correct the selection condition or link. |
-| Unclear instructions | Clarify the affected condition or action. |
-| Excessive or conflicting instructions | Remove, narrow, or reconcile the guidance. |
-| Failure despite adequate guidance | Investigate how the instruction was applied before changing its content. |
-| Execution or tool limitations | Address the execution constraint or identify the external change needed to proceed. |
-| Uncertain cause | Perform a check that distinguishes the plausible explanations. |
+| Did the needed knowledge exist at the time? | The visual validation procedure existed before the task began. |
+| Which conditions, links, or entry points could lead the agent to it? | A layout route linked to the procedure only for resizing changes. |
+| What shows that it was read or applied, and where do records end? | A tool result contains the procedure, but the plan omits its check. |
+| What related, competing, or conflicting guidance affected the decision? | Another document calls unit tests sufficient for all interface changes. |
 
-* Adapt or combine responses when the listed options do not address the cause.
-* Perform the selected check or apply the correction, identifying the expected result.
-* Return to Step 3 when new evidence changes the diagnosis or leaves it unresolved.
-* Continue when the correction is ready for a behavioral check. If progress is blocked, identify what is needed to proceed.
+Examine other relationships when the table does not explain the context.
 
-5. **Check whether the correction improves behavior.**
+Done when the context, its access paths, and evidence of its use are identified. State which history is unavailable.
 
-* Determine whether the correction from Step 4 improves the behavior identified in Step 1.
-* Use a comparable task that exposes the original failure and a relevant case that could reveal unwanted effects.
-* Compare observed behavior before and after the correction, accounting for differences that could affect the result.
-* Use the table to assess the outcome and its limits.
+### 3. Determine the cause
+
+Explain the gap from Step 1 with the context from Step 2. For each plausible cause, record what supports it, what contradicts it, and what would distinguish it.
+
+| Possible cause | Examine | Correction |
+| --- | --- | --- |
+| Missing or incorrect knowledge | Did the agent have the information a correct decision needed? | Add or correct the information where the agent looks for it. |
+| Ineffective routing | Did the situation lead the agent to the needed source? | Correct the selection condition or link. |
+| Unclear instructions | Could the agent identify the applicable condition and required action? | Clarify that condition or action. |
+| Excessive or conflicting instructions | Did unnecessary requirements or contradictions interfere with the decision? | Remove, narrow, or reconcile the guidance. |
+| Failure to apply available guidance | Do records show the agent read the guidance but omitted or misapplied it? | Find how it was misapplied, then correct that cause. Change the content only if it caused the misapplication. |
+| Execution or tool limitations | Did the problem occur despite a correct decision and sufficient context? | Address the constraint, or name the external change needed. |
+
+Investigate another cause when none of these explains the gap. Keep competing explanations the evidence cannot distinguish.
+
+Done when one cause is supported, or each remaining explanation has a check that would distinguish it.
+
+### 4. Apply a targeted correction
+
+```text
+Diagnosis from Step 3
+    ├── Cause supported ──────────────→ Apply its correction → Step 5
+    ├── Causes compete ───────────────→ Run the distinguishing check → Step 3
+    └── Check or correction blocked ──→ Name what is needed to proceed → Report
+```
+
+Take corrections from the Step 3 table. Adapt or combine them when none fits. State the result each correction should produce. Return to Step 3 whenever new evidence changes the diagnosis.
+
+### 5. Check the effect
+
+Run two tasks:
+
+- a comparable task that exposes the original failure;
+- a related case that could reveal unwanted effects.
+
+Run each in a fresh context, such as a subagent, that does not contain the diagnosis. Give the runner only the task. Compare its result yourself with the expected behavior and the original failure. Where the comparison is unclear, also run the task on the uncorrected context. Note run differences that could affect the result. If no task can be run, report the correction as unchecked.
 
 | Check | Establish | Follow-up |
 | --- | --- | --- |
-| Original failure | Whether the expected behavior occurs after the correction | Revisit the diagnosis if the gap remains. |
-| Applicability | Whether the correction works under the intended conditions | Adjust the correction or its scope where results differ from expectations. |
-| Side effects | Whether the correction causes unnecessary reading, actions, or new errors | Adjust the correction to address the observed side effect. |
-| Evidence limits | What was tested and what remains uncertain | Keep untested effectiveness and unresolved explanations explicit. |
+| Original failure | Whether the expected behavior now occurs | Return to Step 3 if the gap remains. |
+| Applicability | Whether the correction works under the intended conditions | Adjust the correction or its scope. |
+| Side effects | Whether it causes unnecessary reading, actions, or new errors | Adjust the correction to remove the side effect. |
 
-* Add a check when another consequence could affect the task or interpretation of the result.
-* Return to the diagnosis when results challenge the explanation, and repeat affected checks after further corrections.
-* State the observed effect and its limits.
+Add a check when another consequence could matter. Repeat affected checks after each further correction.
+
+Done when each check has a result. State what was not tested and which explanations remain open.
+
+## Report
+
+Return:
+
+- the gap, with its evidence and limits;
+- the cause, or competing explanations with their distinguishing checks;
+- corrections applied, with paths;
+- check results: observed effect, side effects, and what remains untested;
+- what blocks progress, if anything.
