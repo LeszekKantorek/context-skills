@@ -21,6 +21,8 @@ If no procedure source is identified, ask the user. Treat proposals and unresolv
 
 For a generated skill whose source changed, keep its Step 2 arrangement. Run Step 1 on the changes, then regenerate in Step 4 and check in Step 5.
 
+If several procedures are requested, give each to a parallel subagent with this skill; it runs Steps 1–3. Compare their boundaries, resolve overlaps, then run Steps 4–5 yourself.
+
 ## Steps
 
 ### 1. Understand the procedure
@@ -67,6 +69,8 @@ Express the Step 1 actions and decisions within the Step 2 arrangement:
 | Completion criteria | Checks of the result, and actions for unresolved gaps |
 
 Use another form if a listed one loses content needed for execution.
+
+Write short commands: one action per sentence, under 15 words where possible. Delete words that do not change what the agent does. Choose each form by the content: steps as a numbered list, choices as a table, branches as a decision tree. Keep exact commands, names, values, and required phrasing, even if longer.
 
 Done when the skill text, or for a generated skill the source text, expresses the procedure with its needed context and explicit gaps.
 
