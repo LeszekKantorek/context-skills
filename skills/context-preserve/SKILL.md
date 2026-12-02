@@ -1,6 +1,6 @@
 ---
 name: context-preserve
-description: Use to preserve project decisions and findings from available sessions or supplied sources. Record established knowledge with its scope, rationale, and evidence.
+description: Record project decisions and findings from a session or supplied sources in project documents, with scope, rationale, evidence, and status. Use when asked to preserve, record, or document what work established, or when context-review-sessions passes grouped episodes. Not for finding or reconstructing sessions (context-review-sessions), reorganizing existing knowledge (context-maintain), building routing tables (context-map), locating sources (context-search), turning procedures into skills (context-compile), or diagnosing agent mistakes (context-diagnose).
 metadata:
   version: "20261111.1740.0"
 ---
@@ -9,81 +9,98 @@ metadata:
 
 ## Goal
 
-Preserve project decisions and findings with their meaning, scope, rationale, and evidence intact.
+Future readers can use what the work established without reconstructing the original conversation. The record keeps its meaning, scope, rationale, evidence, and status.
+
+## Inputs
+
+- **Material:** the current session, supplied sources, or grouped episodes with source references.
+- **Scope:** the topics to preserve and the documents you may edit.
+- **Locations:** project documents that hold related knowledge, from project instructions or the user.
+- **Mode:** record, or analysis only (propose without editing). Default: record.
+
+If no material is available, ask the user. If no topic scope is given, cover all the material. If no editable documents are given, edit documents in known project locations.
 
 ## Steps
 
-1. **Identify what the available material establishes.**
+### 1. Select the knowledge to preserve
 
-* Identify knowledge that can guide future project work.
-* Review the whole available session and supplied sources within the requested scope.
-* Use the questions below to identify knowledge worth preserving.
+Read all material within the scope. Answer these questions:
 
-| Question | Identify | Example |
+| Question | Look for | Example |
 | --- | --- | --- |
-| What understanding or decision emerged or changed? | Goals, explanations, decisions, requirements, and corrections | The user clarified which component owns retries. |
-| What did the work teach us? | Findings, effective procedures, failures, and their conditions | Repeated diagnosis revealed a useful sequence of checks. |
-| Why does this knowledge apply, and what supports it? | Rationale, sources, scope, and evidence | A decision defines intended behavior. A test shows observed behavior. |
-| What remains unresolved? | Proposals, uncertainty, and conflicting claims | The cause remains uncertain despite a successful recovery. |
-| When could this knowledge help again? | Future situations where the knowledge affects work | A similar failure can use the established diagnostic sequence. |
+| What understanding or decision emerged or changed? | Goals, explanations, decisions, requirements, corrections | The user clarified which component owns retries. |
+| What did the work teach? | Findings, effective procedures, failures, and their conditions | Repeated diagnosis revealed a useful sequence of checks. |
+| What supports it, and where does it apply? | Rationale, sources, scope, evidence | A decision defines intended behavior. A test shows observed behavior. |
+| What remains unresolved? | Proposals, uncertainty, conflicting claims | The cause remains uncertain despite a successful recovery. |
+| When could it help again? | Future situations where it affects work | A similar failure can reuse the diagnostic sequence. |
 
-* Identifying useful knowledge matters more than matching the table. Add or combine questions to identify knowledge the table does not fully cover.
-* Continue when you understand which knowledge merits preservation, what it establishes, and what limits its use.
+Ask further questions when useful knowledge falls outside the table.
 
-2. **Identify the relationships needed to preserve meaning.**
+Done when you know what to preserve, what each item establishes, what limits it, and a future situation for it.
 
-* Identify relationships that future readers need to understand and use the knowledge.
-* Use the knowledge from Step 1 and directly related sources.
-* Use the table to connect relevant statements with their purpose, consequences, and evidence where sources support these relationships.
+If nothing merits preservation, go to [Report](#report).
+
+### 2. Trace the relationships readers need
+
+For each selected item, read directly related sources. Answer the questions the sources support:
 
 | Aspect | Questions | Example |
 | --- | --- | --- |
-| Intent | Which goal or need explains this knowledge? Which priorities or exclusions do the sources connect with that goal? | Explicit unavailable states help users distinguish missing data from zero. |
-| Behavior | Which expected behavior does it define or constrain? Under which conditions does that behavior change? | A missing reading must remain visibly unavailable. |
-| Architecture | Which responsibility or dependency does it establish or affect? Which other components depend on that responsibility? | The provider reports availability. The browser presents it. |
+| Intent | Which goal or need explains it? Which priorities or exclusions follow from that goal? | Explicit unavailable states help users distinguish missing data from zero. |
+| Behavior | Which expected behavior does it define or constrain? Under which conditions does that change? | A missing reading must remain visibly unavailable. |
+| Architecture | Which responsibility or dependency does it affect? What depends on it? | The provider reports availability. The browser presents it. |
 | Contracts | Which boundary guarantees does it depend on or establish? Which assumptions must callers and providers share? | An absent value must not become zero during transport. |
-| Implementation | Which code or configuration realizes or contradicts it? Which implementation details explain the observed result? | The decoder retains absent values instead of supplying defaults. |
-| Evidence | Which observations support or challenge these relationships? What do these observations leave untested or uncertain? | A controlled test showed an unavailable reading. Mobile readability remains untested. |
+| Implementation | Which code or configuration realizes or contradicts it? Which details explain the observed result? | The decoder retains absent values instead of supplying defaults. |
+| Evidence | Which observations support or challenge it? What remains untested or uncertain? | A controlled test showed an unavailable reading. Mobile readability remains untested. |
 
-* Add or adapt questions when the table does not reveal relationships needed to understand or apply the knowledge.
-* Keep gaps and disagreements explicit, including differences between intended behavior and observed results.
-* Continue when you understand which relationships must accompany the knowledge and what supports or limits them.
+Ask further questions when a needed relationship falls outside the table. Record gaps and disagreements, including differences between intended and observed behavior.
 
-3. **Record the knowledge for future use.**
+Done when each item has its needed relationships, each with support or a recorded gap.
 
-* Record the knowledge so future readers can understand and use it without reconstructing the original conversation.
-* Use the knowledge from Step 1 and the relationships from Step 2.
-* Inspect directly related content in known project locations.
-* Use the table to choose the location, organization, and form of the record.
+### 3. Write the record
 
-| Decision | Question | Action |
+Read directly related content in known project locations. Then decide:
+
+| Decision | Action |
+| --- | --- |
+| Location | Update existing content that covers the knowledge. Create a focused entry when no location fits. |
+| Grouping | Keep statements readers must understand together in one place. Link related knowledge kept elsewhere. |
+| Form | Use prose, tables, diagrams, or ordered steps to fit the content. |
+| Context | Place purpose, rationale, scope, conditions, and exceptions beside the statements. Link further context. |
+| Status | Keep source links and evidence limits. Keep decisions, observations, proposals, and unresolved matters distinguishable. |
+
+If a choice would lose meaning, adapt the form or location instead.
+
+In analysis mode, do not edit. Run Step 4 on the proposed changes, then go to [Report](#report).
+
+Otherwise, edit only where existing content does not already preserve the knowledge and its relationships. If the fitting location is outside the editable documents, do not edit it. Report the proposed change.
+
+Done when the record holds the selected knowledge, its relationships, and the context for future use.
+
+### 4. Check the record
+
+Compare the record with the results of Steps 1 and 2. Read it as a reader in a future situation from Step 1.
+
+| Check | Problem signal | Correction |
 | --- | --- | --- |
-| Location | Where does this knowledge belong? Does related content already preserve it? | Reuse or update existing content. Create a focused entry when no known location fits. |
-| Grouping | Which statements must readers understand together? | Keep those statements together. Link to related knowledge that belongs elsewhere. |
-| Form | Which form makes the knowledge and its relationships clear? | Use explanations, tables, diagrams, or ordered steps according to the content. |
-| Context | Which context should appear beside the statements, and which context can readers reach through links? | Include its purpose, rationale, scope, conditions, and exceptions where relevant. |
-| Support and status | How should the record show supporting sources, evidence limits, and unresolved matters? | Retain source links and evidence limits. Keep decisions, observations, proposals, and unresolved matters distinguishable. |
+| Coverage | Selected knowledge is missing, or existing sources holding it are unreachable | Restore the content or links |
+| Meaning | The record says more or other than the sources | Correct the claim |
+| Status | Decisions, observations, and proposals are indistinguishable | Restore the distinction |
+| Context | Rationale, scope, exceptions, or connections are missing | Restore them |
+| Evidence | A claim lacks its support or limits, or an unresolved matter reads as settled | Restore evidence, limits, or the disagreement |
+| Future use | The reader cannot act in the future situation | Clarify wording, organization, or links |
 
-* Preserve the selected knowledge when these choices do not fit. Adapt its form or location to retain its meaning.
-* Apply the selected changes where the existing content does not preserve the knowledge and its relationships.
-* Continue when the record contains the selected knowledge, its relationships, and the context needed for future use.
+Add a check when another problem could change interpretation or use. Correct problems and repeat the affected checks.
 
-4. **Check the record against the selected knowledge and its intended use.**
+Done when all checks pass or remaining problems are listed for the report.
 
-* Check that the record preserves the selected knowledge and supports its intended future use.
-* Compare the record from Step 3 with the knowledge from Step 1 and the relationships from Step 2.
-* Use a future situation from Step 1 to assess whether the record supplies the necessary context.
-* Use the table to identify omissions, unsupported additions, and changes in meaning.
+## Report
 
-| Check | Questions | Correction |
-| --- | --- | --- |
-| Coverage | Does the record preserve the selected knowledge? Can readers reach knowledge retained in existing sources? | Restore missing content or links to existing sources. |
-| Meaning | Does the record say what the sources establish? Does it preserve the distinction between decisions, observations, and proposals? | Correct changed meanings and unsupported claims. |
-| Context and relationships | Does the record retain the reasons, conditions, and relationships needed to understand the knowledge? | Restore missing rationale, scope, exceptions, or connections. |
-| Evidence and uncertainty | Do claims retain their supporting evidence and its limits? Do unresolved matters remain explicit? | Correct unsupported certainty. Restore evidence, limitations, or unresolved disagreements. |
-| Future use | Can readers use the record in the identified situation? Are the wording, organization, and links sufficient? | Clarify the wording, adjust the organization, or correct links using the established knowledge. |
+Return:
 
-* Add a check when another omission or change could affect interpretation or use.
-* Correct the affected content.
-* Repeat the affected checks after corrections.
-
+- records created or changed, with paths and sections; in analysis mode, each item's sources, proposed location, and change;
+- proposed changes to locations outside the editable documents;
+- if nothing merited preservation, the reviewed scope and that result;
+- selected knowledge not recorded, with the reason;
+- unresolved matters and evidence gaps kept in the record;
+- problems from Step 4 left uncorrected, with the reason.
