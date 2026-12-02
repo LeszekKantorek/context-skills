@@ -24,7 +24,9 @@ If no material is available, ask the user. If no topic scope is given, cover all
 
 ### 1. Select the knowledge to preserve
 
-Read all material within the scope. Answer these questions:
+Measure supplied material before reading. If it exceeds 100 KB or 10 sources, split it by session or document. Give each part, the scope, and the questions below to a parallel subagent. Ask for each item's sources. Merge their items; reconcile duplicates and changes across parts.
+
+Otherwise, read all material within the scope. Answer these questions:
 
 | Question | Look for | Example |
 | --- | --- | --- |
@@ -103,4 +105,5 @@ Return:
 - if nothing merited preservation, the reviewed scope and that result;
 - selected knowledge not recorded, with the reason;
 - unresolved matters and evidence gaps kept in the record;
-- problems from Step 4 left uncorrected, with the reason.
+- problems from Step 4 left uncorrected, with the reason;
+- how the material was split, if it was.
