@@ -1,78 +1,81 @@
 ---
 name: context-search
-description: Use to locate project sources relevant to a question before reasoning or planning.
+description: Locate project sources for a question and return verified path and line references with the gaps. Use before reasoning or planning when you need to know where information is recorded. Not for answering the question itself, building knowledge maps (context-map), recording new knowledge (context-preserve), or reviewing sessions (context-review-sessions).
 metadata:
   version: "20261111.1740.0"
 ---
 
 # Retrieve Project Sources
 
-Ask where to find information about a specific subject, decision, or problem.
-Describe the information you need and include known names, references, or constraints.
+## Goal
+
+The requester receives verified source locations, each with a short description, plus what was not found, could not be opened, or lies outside the scope.
+
+## Inputs
+
+- **Question:** the subject, decision, or problem. Include known names, identifiers, paths, and constraints such as dates or versions.
+- **Scope:** the directories or sources to search. If none is given, search the project root and report the assumption.
 
 Example question:
 
 > Where can I find the reasons for changing the phase two delivery date and confirmation of its approval?
 > Locate the decision record and the revised schedule associated with REV-03.
 
-## Goal
-
-Locate relevant sources and return verified references with brief descriptions and missing information identified.
-
 ## Execution
 
-1. As the lead agent, gather the original question, the search scope, and any known paths or constraints.
-2. Delegate the search to a dedicated subagent. Include the inputs from step 1.
+1. As the lead agent, collect the inputs above.
+2. Spawn a subagent. Give it this skill's path, the instruction to follow [Search](#search), and the inputs.
+   If you cannot spawn a subagent, stop and report that `context-search` requires one.
+3. As the subagent, run the search within the scope. Return the [report](#3-report) to the lead agent.
 
-   If delegation is unavailable, report that `context-search` requires a subagent.
+## Search
 
-3. As the subagent, follow the [search procedure](#search-procedure) within the supplied scope.
-4. Return the verified source locations and any gaps to the lead agent.
+### 1. Derive search terms
 
-## Search Procedure
+Answer these questions:
 
-1. **Extract search terms from the question.**
-
-* Use the questions below to derive search phrases, identifiers, and simple synonyms.
-
-| Question | Identify | Example |
+| Question | Yields | Example |
 | --- | --- | --- |
-| What does the question concern? | Named subjects that provide starting points for the search | A question about a delivery date suggests `delivery date`, rather than the entire project name. |
-| What does the requesting agent need to know about that subject? | Properties, actions, relationships, or reasons that distinguish the requested information | A question about why a date changed suggests `date change`, `reason`, and `decision`. |
-| What limits the question's scope? | Conditions, dates, versions, or other qualifications supplied in the question | A question about an approved date for phase two suggests `approved` and `phase two`. |
-| Which exact references does the question provide? | Names, identifiers, quotations, or paths to search literally | A supplied `REV-03` reference provides an exact search term. |
-| What other wording expresses the same subject? | Alternative phrases that preserve the meaning of the question | `date change` and `changed date` provide alternative searches for the same subject. |
-| What would a relevant source establish? | The contribution needed from a source | A decision record can explain a chosen date. A completion record can show whether the date was met. |
+| What is it about? | Subject terms as starting points | `delivery date`, not the whole project name |
+| What must be learned about the subject? | Properties, actions, relationships, reasons | Why a date changed: `date change`, `reason`, `decision` |
+| What limits its scope? | Conditions, dates, versions | `approved`, `phase two` |
+| Which exact references does it give? | Names, identifiers, quotations, paths to search literally | `REV-03` |
+| How else is it worded? | Synonyms with the same meaning | `changed date` for `date change` |
+| What would a matching source establish? | The kind of source to look for | A decision record explains a chosen date. A completion record shows whether it was met. |
 
-* Extend the questions to cover other details that affect source selection.
-* Prioritize exact references supplied in the question. Use descriptive terms to locate material that the question does not name.
+Add questions for other details that affect source selection. Search exact references first. Use descriptive terms for material the question does not name.
 
-2. **Grep & Follow relevant sources.**
+### 2. Grep and follow leads
 
-* Use existing project maps, indexes, and headings to select sources.
-* Use the table to select the next action from the findings.
+Start from project maps, indexes, and headings. Grep with the terms. Choose the next action from the findings:
 
 | Finding | Action | Example |
 | --- | --- | --- |
-| Matches concern the subject but differ in scope | Add a qualification from the question to narrow the search. | Add `phase two` to distinguish its delivery date from other phases. |
-| The selected sources contain no matches | Try alternative wording from Step 1, then expand to related sources through maps and references. | Search `changed date` as well as `date change`, then inspect the decisions index. |
-| A source supplies a relevant name or reference | Follow the reference or search the supplied name. | A schedule cites decision `D-17` as the reason for a changed date. |
-| A section answers only part of the question | Retain the relevant section and search for the missing information. | A decision explains the changed date but leaves approval status unresolved. |
-| A match provides neither requested information nor a relevant reference | Exclude the match from further reading. | A meeting agenda lists the delivery date but contains no discussion or reference to the change. |
-| A source cannot be opened or read | Retain its location and the access problem. Continue through other available sources. | An index points to a decision record that is unavailable. |
+| Matches fit the subject but not the scope | Add a scope term from the question | Add `phase two` to separate it from other phases |
+| No matches | Try alternative wording. Then reach related sources through maps and references. | Search `changed date`, then inspect the decisions index |
+| A source cites another source or name on the subject | Follow it or search the name | A schedule cites decision `D-17` for the changed date |
+| A section answers part of the question | Keep it. Search for the missing part. | A decision explains the change but not its approval |
+| A match has neither requested information nor a lead | Drop it | An agenda lists the date without discussing the change |
+| A source cannot be opened | Record its location and the problem. Continue. | An index points to an unavailable decision record |
 
-* Use gaps in the selected sources to choose further searches, including cases not covered by the table.
-* Continue when the sources cover the requested information or the available terms and references provide no further relevant leads.
+If a lead points outside the scope, do not open it. Report it as `Outside scope: <path or reference>`.
 
-3. **Report verified source locations.**
+For findings outside the table, let the remaining gaps choose the next search.
 
-* Return the report as a message following this fictional example:
+Stop when the sources cover the question or no term or reference gives a new lead.
+
+### 3. Report
+
+Open each reported source. Confirm its project-relative path and exact line range. Return a message in this form (fictional example):
 
 ```text
 - decisions/delivery-date.md:12-19 — Reasons for changing the phase two delivery date.
 - plans/schedule.md:30-38 — Revised dates and the reference to decision D-17.
 Not found: confirmation that the revised date was approved.
 Unavailable: records/meeting-notes.md — access denied.
+Outside scope: archive/2025/schedule-v1.md — cited by plans/schedule.md.
 ```
 
-* Verify project-relative paths and exact line ranges against the opened sources.
+Omit `Not found`, `Unavailable`, and `Outside scope` lines that would be empty.
+
+If the scope was assumed, add a line: `Scope: project root (assumed).`
