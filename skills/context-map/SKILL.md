@@ -35,9 +35,9 @@ In a collection, select content through headings and existing navigation. Answer
 | How does it relate to other sources: complement, dependency, overlap, or conflict? | A use case defines behavior. A component contract constrains its implementation. |
 | What can the agent decide or do after reading it? | Select the applicable checks. Explain expected behavior in an issue response. |
 
-Delegate the areas to subagents in parallel if the collection is large and splits into independent areas. Give each one its sources and the questions above. Combine their answers. Establish the relationships between areas yourself.
-
 Ask further questions while a contribution stays unclear. Keep source claims, your interpretation, and accepted project decisions apart.
+
+Delegate when the collection is too large for one context and splits into independent areas. Give each area to a parallel subagent. Give each one its sources, the questions, and the paragraph above. Ask it to record gaps. Combine their answers. Establish the relationships between areas yourself.
 
 Done when contributions, limits, and relationships are clear, or the gaps are recorded.
 
@@ -129,7 +129,7 @@ Done when each mapped situation has a destination with its selection condition, 
 
 ### 5. Check the tables
 
-Delegate the check to a subagent with fresh context. Give it the tables and one realistic request per situation from Step 2. Correct the problems it reports. Recheck the affected rows.
+Delegate the check to a subagent with fresh context. Give it the tables, the check table below, and one realistic request per situation from Step 2. Ask it to pick rows for each request, open the linked sources, and report problems. Correct the problems it reports. Send the changed rows back to it.
 
 | Check | Problem signal | Correction |
 | --- | --- | --- |
